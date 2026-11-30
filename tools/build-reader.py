@@ -318,10 +318,10 @@ TEMPLATE = """<!doctype html>
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Cover of the {title}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2f3240">
+  <meta name="theme-color" content="#363851">
   <link rel="icon" href="/images/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/arvo-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/mulish-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/reader.css">
   <link rel="stylesheet" href="/read/links.css">
