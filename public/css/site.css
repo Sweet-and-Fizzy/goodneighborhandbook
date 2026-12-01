@@ -1,29 +1,52 @@
 /* The Good Neighbor Handbook — one stylesheet for all pages. */
 
+/* Fonts match the East Yellowstone Collaborative site: Muli (now called Mulish)
+   for text, Playfair Display for titles. Self-hosted, because the site's
+   security settings (netlify.toml) only allow files from this site. */
 @font-face {
-  font-family: "Arvo";
+  font-family: "Mulish";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-display: swap;
-  src: url("/fonts/arvo-400.woff2") format("woff2");
+  src: url("/fonts/mulish-500.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Arvo";
+  font-family: "Mulish";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/mulish-500-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mulish";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/arvo-700.woff2") format("woff2");
+  src: url("/fonts/mulish-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/playfair-display-700.woff2") format("woff2");
 }
 
+/* Colors match the East Yellowstone Collaborative site palette. */
 :root {
-  --ink: #2f3240;        /* dark slate: footer, photo tint, links */
-  --text: #545454;       /* body copy */
-  --heading: #162521;
-  --sand: #f2d399;       /* accent: title highlight, button, heading underline */
-  --sand-soft: rgba(242, 211, 153, 0.4);
-  --page: #f3f7f6;       /* page background around the white content panel */
+  --ink: #2f3240;          /* header text: links, focus outlines, dark text on light accents */
+  --text: #595959;         /* site text */
+  --heading: #162521;      /* content titles and headings */
+  --accent: #363851;       /* primary accent: footer, header bar, photo tint */
+  --accent-light: #a3bfd9; /* secondary accent: title highlight, button, heading underline.
+                              Too light for text on white (1.9:1): only use it behind dark text
+                              or as a decoration. */
+  --accent-light-soft: rgba(163, 191, 217, 0.45);
+  --page: #f3f7f6;         /* page background around the white content panel */
   --paper: #ffffff;
   --footer-text: #eaeaea;
+  --font-text: "Mulish", "Muli", "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Playfair Display", Georgia, "Times New Roman", serif;
   --measure: 1176px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 }
@@ -38,9 +61,9 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  font-family: "Arvo", Rockwell, "Roboto Slab", Georgia, serif;
+  font-family: var(--font-text);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 2;
   color: var(--text);
   background: var(--page);
@@ -49,11 +72,11 @@ body {
 main { flex: 1; }
 img { max-width: 100%; height: auto; display: block; }
 
-h1, h2 { color: var(--heading); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+h1, h2 { color: var(--heading); font-family: var(--font-title); font-weight: 700; line-height: 1.2; text-wrap: balance; }
 
 /* Underline in the text colour so links are recognisable without relying on colour. */
 a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-a:hover { text-decoration-color: var(--sand); }
+a:hover { text-decoration-color: var(--accent-light); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
 .skip-link {
@@ -75,7 +98,7 @@ a:hover { text-decoration-color: var(--sand); }
   display: flex;
   flex-direction: column;
   color: #fff;
-  background: var(--ink); /* shows while the photo loads */
+  background: var(--accent); /* shows while the photo loads */
 }
 .banner--home { min-height: 100vh; min-height: 100svh; }
 .banner--page { min-height: clamp(20rem, 60vh, 40rem); }
@@ -94,12 +117,12 @@ a:hover { text-decoration-color: var(--sand); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #2f3240 0%, #1c110a 100%);
+  background: linear-gradient(180deg, var(--accent) 0%, #1c110a 100%);
   opacity: 0.7; /* below this, white text over the bright clouds gets hard to read */
 }
 
 .banner a { color: #fff; text-decoration: none; }
-.banner :focus-visible { outline-color: var(--sand); }
+.banner :focus-visible { outline-color: var(--accent-light); }
 
 .site-header {
   display: flex;
@@ -109,6 +132,7 @@ a:hover { text-decoration-color: var(--sand); }
   gap: 0.75rem 2rem;
   width: 100%;
   padding: 1.5rem clamp(1rem, 3vw, 2.5rem);
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -116,11 +140,12 @@ a:hover { text-decoration-color: var(--sand); }
 .site-title__name {
   display: inline;
   padding: 0 6px;
+  font-family: var(--font-title);
   font-size: 1.5rem;
-  letter-spacing: 0.05em;
-  /* Dark text on the sand highlight: the original white-on-sand was too faint to read. */
+  letter-spacing: 0.03em;
+  /* Dark text on the light accent: white on it is too faint to read. */
   color: var(--ink);
-  background: var(--sand);
+  background: var(--accent-light);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -148,7 +173,7 @@ a:hover { text-decoration-color: var(--sand); }
   border-bottom: 2px solid transparent;
 }
 .site-nav a:hover { border-bottom-color: #fff; }
-.site-nav a[aria-current="page"] { border-bottom-color: var(--sand); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--accent-light); }
 
 .banner__body {
   flex: 1;
@@ -170,7 +195,7 @@ a:hover { text-decoration-color: var(--sand); }
 .banner__lede {
   margin: 2.5rem 0 0;
   font-size: 1.2rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 1px;
   line-height: 1.5;
 }
@@ -186,13 +211,14 @@ a:hover { text-decoration-color: var(--sand); }
   display: inline-block;
   padding: 15px 35px;
   border: 3px solid #fff;
+  font-weight: 700;
   line-height: 2;
   text-align: center;
   transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out;
 }
 .banner .button:hover { background: rgba(0, 0, 0, 0.2); }
-.banner .button--accent { background: var(--sand); border-color: var(--sand); color: var(--ink); }
-.banner .button--accent:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.banner .button--accent { background: var(--accent-light); border-color: var(--accent-light); color: var(--ink); }
+.banner .button--accent:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ---------- Page content: white panel on the pale page background ---------- */
 
@@ -207,6 +233,8 @@ a:hover { text-decoration-color: var(--sand); }
 .lead {
   margin: 0 0 1.5rem;
   color: var(--heading);
+  font-family: var(--font-title);
+  font-weight: 700;
   font-size: clamp(1.4rem, 3vw, 2.1rem);
   line-height: 1.2;
   text-wrap: balance;
@@ -220,9 +248,9 @@ a:hover { text-decoration-color: var(--sand); }
 }
 .columns h2 { margin: 2rem 0 1rem; font-size: 1.79rem; }
 .columns h2:first-child { margin-top: 0; }
-/* Sand "highlighter" stroke under section headings. */
+/* Light accent "highlighter" stroke under section headings. */
 .columns h2 span {
-  background: linear-gradient(var(--sand-soft), var(--sand-soft)) bottom / 100% 40% no-repeat;
+  background: linear-gradient(var(--accent-light-soft), var(--accent-light-soft)) bottom / 100% 40% no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -231,12 +259,13 @@ a:hover { text-decoration-color: var(--sand); }
 .plain-list li { padding: 0.35rem 0; }
 
 .place { margin: 0 0 1rem; font-style: normal; }
-.place strong { display: block; }
+.place strong { display: block; font-weight: 700; }
 .place a[href^="tel:"] { white-space: nowrap; }
 
 .contact {
   margin: 2rem 0 0;
   color: var(--heading);
+  font-weight: 700;
   font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   line-height: 1.4;
 }
@@ -246,13 +275,13 @@ a:hover { text-decoration-color: var(--sand); }
 
 .site-footer {
   padding: 2.5rem var(--gutter);
-  background: var(--ink);
+  background: var(--accent);
   color: var(--footer-text);
   font-style: italic;
   text-align: center;
 }
 .site-footer a { color: var(--footer-text); text-decoration-thickness: 1px; }
-.site-footer :focus-visible { outline-color: var(--sand); }
+.site-footer :focus-visible { outline-color: var(--accent-light); }
 .site-footer p { margin: 0; }
 
 @media (max-width: 48rem) {

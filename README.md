@@ -76,5 +76,7 @@ the security headers in `netlify.toml` only work on Netlify, not in this preview
 
 ## Credits
 
-The Arvo typeface is by Anton Koovit, used under the SIL Open Font License
-(`public/fonts/OFL.txt`).
+Colors and fonts match the East Yellowstone Collaborative site. The Mulish
+(formerly Muli) typeface is by The Mulish Project Authors and Playfair Display
+by The Playfair Display Project Authors, both used under the SIL Open Font
+License (`public/fonts/OFL-Mulish.txt`, `public/fonts/OFL-PlayfairDisplay.txt`).

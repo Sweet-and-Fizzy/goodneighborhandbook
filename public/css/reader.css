@@ -35,7 +35,7 @@
   margin: 0 auto 0.75rem;
 }
 .reader__head h1 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
-.reader__size { font-weight: 400; white-space: nowrap; }
+.reader__size { font-weight: 500; white-space: nowrap; }
 
 /* The controls and arrows only do anything with JavaScript. The .js-reader
    class is set before the page is drawn, so nothing jumps when they appear. */
@@ -239,16 +239,16 @@ a.hot:hover, a.hot:focus-visible,
   align-items: center;
   gap: 0.35rem 0.75rem;
   padding: 0.4rem 0.75rem;
-  background: rgba(47, 50, 64, 0.95);
+  background: rgba(54, 56, 81, 0.95); /* --accent */
   color: #fff;
   font-size: 0.9rem;
   transition: opacity 0.25s;
 }
 .js-reader .reader--idle .reader__controls { opacity: 0; pointer-events: none; }
 .js-reader .reader--idle .reader__controls:focus-within { opacity: 1; pointer-events: auto; }
-.reader__controls :focus-visible { outline-color: var(--sand); }
+.reader__controls :focus-visible { outline-color: var(--accent-light); }
 .reader__slider { flex: 1 1 8rem; display: flex; }
-.reader__slider input { width: 100%; min-height: 1.75rem; accent-color: var(--sand); }
+.reader__slider input { width: 100%; min-height: 1.75rem; accent-color: var(--accent-light); }
 .reader__status { min-width: 9em; font-variant-numeric: tabular-nums; }
 .reader__toc select,
 .reader__button {
@@ -262,7 +262,7 @@ a.hot:hover, a.hot:focus-visible,
   cursor: pointer;
 }
 .reader__toc select { max-width: 100%; }
-.reader__button:hover { background: var(--sand); }
+.reader__button:hover { background: var(--accent-light); }
 .reader__button:disabled { opacity: 0.4; cursor: default; }
 .reader__button:disabled:hover { background: var(--paper); }
 .reader__zoom { display: inline-flex; gap: 0.25rem; }
